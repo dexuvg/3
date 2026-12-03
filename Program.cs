@@ -1,79 +1,90 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace _3
+namespace _2
 {
     internal class Program
     {
+        public class Reagent
+        {
+            public string name;
+        }
         static void Main(string[] args)
         {
             Console.Clear();
-
-            Dictionary<string, string> molecules = new Dictionary<string, string>()
+            Reagent firstReagent = new Reagent();
+            Console.Write("Введите название: ");
+            firstReagent.name = Console.ReadLine();
+            char[] firstNameArray = firstReagent.name.ToCharArray();
+            string firstInFirst = "";
+            string secondInFirst = "";
+            string nameTemp = "";
+            string firstInFirstCount = "1";
+            string secondInFirstCount = "1";
+            string countTemp = "1";
+            Dictionary<string, string> FIRST = new Dictionary<string, string>()
             {
-                { "H2O", "Вода"},
-                {"CO2", "Углекислый газ"},
-                {"CO", "Угарный газ"},
-                {"O2", "Кислород"},
-                {"O3", "Озон"},
-                {"H2", "Водород"},
-                {"N2", "Азот"},
-                {"Cl2", "Хлор"},
-                {"CH4", "Метан"},
-                {"C2H6", "Этан"},
-                {"C3H8", "Пропан"},
-                {"C4H10", "Бутан"},
-                {"C2H4", "Этилен"},
-                {"C2H2", "Ацетилен"},
-                {"C2H6O", "Этанол"},
-                {"CH4O", "Метанол"},
-                {"C2H4O2", "Уксусная кислота"},
-                {"CH2O2", "Муравьиная кислота"},
-                {"C3H6O", "Ацетон"},
-                {"C6H12O6", "Глюкоза"},
-                {"NaCl", "Поваренная соль"},
-                {"HCl", "Соляная кислота"},
-                {"NaOH", "Гидроксид натрия"},
-                {"KOH", "Гидроксид калия"},
-                {"LiOH", "Гидроксид лития"},
-                {"H2SO4", "Серная кислота"},
-                {"H2SO3", "Сернистая кислота"},
-                {"H2S", "Сероводород"},
-                {"HNO3", "Азотная кислота"},
-                {"HNO2", "Азотистая кислота"},
-                {"NH3", "Аммиак"},
-                {"NH4Cl", "Хлорид аммония"},
-                {"CaCO3", "Карбонат кальция"},
-                {"CaCl2", "Хлорид кальция"},
-                {"CaO", "Оксид кальция"},
-                {"CaH2O2", "Гидроксид кальция"},
-                {"Fe2O3", "Оксид железа (III)"},
-                {"FeO", "Оксид железа (II)"},
-                {"FeCl3", "Хлорид железа (III)"},
-                {"FeCl2", "Хлорид железа (II)"},
-                {"Al2O3", "Оксид алюминия"},
-                {"AlCl3", "Хлорид алюминия"},
-                {"CuO", "Оксид меди (II)"},
-                {"CuSO4", "Сульфат меди (II)"},
-                {"CuCl2", "Хлорид меди (II)"},
-                {"SO2", "Сернистый газ"},
-                {"SO3", "Оксид серы (VI)"},
-                {"SiO2", "Диоксид кремния"},
-                {"H2SiO3", "Кремниевая кислота"},
-                {"H3PO4", "Ортофосфорная кислота"}
+                {"Na", " натрия" }
             };
-
-            Console.Write("Введите формулу: ");
-            string usersInput = Console.ReadLine();
-            if (molecules.TryGetValue(usersInput, out string name))
-                Console.WriteLine(name);
+            Dictionary<string, string> SEC = new Dictionary<string, string>()
+            {
+                {"Cl", "Хлорид" }
+            };
+            if (!string.IsNullOrEmpty(firstReagent.name))
+            {
+                for (int i = 0; i < firstNameArray.Length; i++)
+                {
+                    if (char.IsUpper(firstNameArray[i]) && nameTemp != "")
+                    {
+                        if (firstInFirst == "") firstInFirst = nameTemp;
+                        else secondInFirst = nameTemp;
+                        nameTemp = "";
+                    }
+                    if (char.IsDigit(firstNameArray[i]))
+                    {
+                        countTemp = char.ToString(firstNameArray[i]);
+                        if (firstInFirst == "") firstInFirstCount = countTemp;
+                        else secondInFirstCount = countTemp;
+                        continue;
+                    }
+                    else
+                    {
+                        nameTemp += firstNameArray[i];
+                    }
+                }
+                if (nameTemp != "")
+                {
+                    if (firstInFirst == "") firstInFirst = nameTemp;
+                    else secondInFirst = nameTemp;
+                }
+            }
+            string[] groups = { "OH", "SO4", "NO3", "CO3", "PO4", "NH4" };
+            foreach (string group in groups)
+            {
+                if (firstReagent.name.Contains(group))
+                {
+                    secondInFirst = group;
+                    secondInFirstCount = "1";
+                }
+            }
+            //Console.WriteLine($"Первое вещество: {firstInFirst}");
+            //Console.WriteLine($"Количество атомов в первом веществе: {firstInFirstCount}");
+            //if (!string.IsNullOrEmpty(secondInFirst))
+            //{
+            //    Console.WriteLine($"Второе вещество: {secondInFirst}");
+            //    Console.WriteLine($"Количество атомов во втором веществе: {secondInFirstCount}");
+            //}
+            if (SEC.TryGetValue(secondInFirst, out string name))
+                Console.Write(name);
+            else
+                Console.WriteLine("Название не найдено");
+            if (FIRST.TryGetValue(firstInFirst, out string namE))
+                Console.WriteLine(namE);
             else
                 Console.WriteLine("Название не найдено");
             Console.ReadKey();
-
         }
     }
 }
